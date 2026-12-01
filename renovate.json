@@ -6,9 +6,9 @@
     ":enablePreCommit",
     ":semanticCommits",
     ":automergeDigest",
-    ":automergeBranch",
     ":disableRateLimiting",
     ":dependencyDashboard",
     "helpers:pinGitHubActionDigests"
-  ]
+  ],
+  "platformAutomerge": false
 }
