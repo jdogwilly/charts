@@ -1,0 +1,4 @@
+# Jacob owns everything. With "Require review from Code Owners" in the
+# protect-main ruleset, PRs from agents and bots need his approval; Jacob's
+# own PRs merge through his admin bypass on that ruleset.
+* @jdogwilly
