@@ -5,9 +5,9 @@ on:
     branches:
       - main
 
-# GITHUB_TOKEN gets no package access: pushes use a short-lived token from the
-# jdogwilly-publisher App, whose key only the `release` environment holds
-# (deployable from main and v* tags only).
+# GITHUB_TOKEN gets no package access: pushes use GHCR_PUBLISH_TOKEN, a classic
+# PAT (write:packages) that only the `release` environment holds (deployable from
+# main only). ghcr.io rejects pushes from custom GitHub App tokens.
 permissions:
   contents: read
 
@@ -34,20 +34,12 @@ jobs:
             fi
           done
 
-      - name: Mint publisher token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          app-id: ${{ vars.PUBLISHER_APP_ID }}
-          private-key: ${{ secrets.PUBLISHER_APP_PRIVATE_KEY }}
-          permission-packages: write
-
       - name: Login to GitHub Container Registry
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: ${{ steps.app-token.outputs.app-slug }}
-          password: ${{ steps.app-token.outputs.token }}
+          username: jdogwilly
+          password: ${{ secrets.GHCR_PUBLISH_TOKEN }}
 
       - name: Push charts to GHCR
         run: |
